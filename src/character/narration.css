@@ -1,0 +1,2 @@
+/* Compatibility entry: keep Audio and Character initialization styles synchronous. */
+@import '../shared/timeline/narration.css';

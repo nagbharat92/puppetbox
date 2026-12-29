@@ -1,0 +1,22 @@
+#home { max-width:1200px; margin:auto; padding:0 32px; }
+.home-header { display:flex; align-items:center; justify-content:space-between; padding:22px 0; border-bottom:1px solid var(--pb-border); }
+.brand { color:var(--pb-warm-text); font-size:18px; font-weight:650; text-decoration:none; }
+.header-note,.eyebrow { color:var(--pb-muted); font-size:12px; }
+.intro { padding:56px 0 32px; }
+.eyebrow { margin:0 0 10px; }
+.intro h1 { color:var(--pb-warm-text); font-size:clamp(30px,5vw,56px); line-height:1.08; letter-spacing:-.035em; font-weight:600; margin:0; }
+.intro-copy { color:var(--pb-muted); font-size:clamp(15px,2vw,19px); line-height:1.55; max-width:700px; margin:16px 0 32px; }
+.demo-card { display:flex; flex-direction:column; overflow:hidden; text-decoration:none; color:var(--pb-text); background:var(--pb-inset); border:1px solid var(--pb-inset-line); border-radius:var(--pb-radius-inset); }
+.demo-card:hover { border-color:var(--pb-warm-mark); }
+.demo-card:focus-visible,.brand:focus-visible { outline:2px solid var(--pb-warm-mark); outline-offset:3px; }
+.demo-card.featured { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr); align-items:center; }
+.demo-image { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; object-position:top left; background:var(--pb-panel); }
+.card-copy { padding:22px; }
+.card-copy h2,.experiments h2 { color:var(--pb-warm-text); margin:0 0 8px; font-size:22px; font-weight:600; }
+.description { color:var(--pb-muted); line-height:1.55; margin:0 0 18px; }
+.launch { color:var(--pb-warm-mark); font-size:13px; }
+.experiments { padding:20px 0 40px; }
+.experiments > h2 { margin-bottom:16px; }
+.demo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr)); gap:16px; }
+.home-footer { border-top:1px solid var(--pb-border); padding:20px 0 30px; color:var(--pb-muted); font-size:12px; }
+@media(max-width:700px){#home{padding:0 16px}.intro{padding-top:32px}.demo-card.featured{grid-template-columns:1fr}.header-note{display:none}}

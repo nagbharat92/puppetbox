@@ -1,0 +1,82 @@
+@import '../shared/ui/tokens.css';
+:root { color-scheme: dark; font-family: system-ui, sans-serif; background: #202020; color: #d0d0cc; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.desk-lab { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 20px 16px; }
+.preview { position: relative; width: min(100%, calc((100dvh - 102px) * 9 / 16)); aspect-ratio: 9 / 16; overflow: hidden; background: #a47d51; box-shadow: 0 5px 26px #0005; }
+.frame { position: absolute; width: 1080px; height: 1920px; transform-origin: top left; overflow: hidden; }
+.stage { position: absolute; width: 3400px; height: 3400px; left: 50%; top: 50%; transform-origin: center; }
+.wood { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wood { background: url('/living-desk/assets/table_light_oak_v01.jpg') center / cover no-repeat; }
+.mat { position: absolute; width: 1120px; height: 1633.74px; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-5deg); }
+.mat img, .mat svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Separate near-contact occlusion from the softer sun-direction cast shadow. */
+.mat::before { content: ""; position: absolute; inset: 0; background: #292d36;
+  mask: url('/living-desk/assets/cutting_mat_cropped.png') center / 100% 100% no-repeat;
+  transform: translate(10px, 17px); filter: blur(11px); opacity: .25; }
+.mat img { filter: drop-shadow(2px 4px 3px #24211c80) drop-shadow(3px 6px 5px #292a3038); }
+.mat svg { opacity: .68; mix-blend-mode: normal; }
+.light-layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.sun-treatment { position: absolute; inset: 0; pointer-events: none;
+  backdrop-filter: saturate(1.18) brightness(1.08);
+  mask-size: 100% 100%; mask-repeat: no-repeat; }
+.light-sun { mix-blend-mode: screen; }
+.living-foliage { position: absolute; pointer-events: none; mix-blend-mode: multiply; filter: brightness(1.045) blur(2.5px); }
+.light-environment { mix-blend-mode: multiply; }
+#desk-light { position: absolute; inset: 0; pointer-events: none; }
+.transport { width: min(100%, 420px); display: flex; align-items: center; gap: 10px; }
+button { border: 0; background: transparent; color: #bbb; font-size: 21px; width: 30px; height: 32px; cursor: pointer; padding: 0; }
+button:hover, button[aria-pressed=true] { color: #f1e5cc; }
+button:focus-visible, input:focus-visible { outline: 2px solid #e4c999; outline-offset: 3px; }
+input { min-width: 0; flex: 1; accent-color: #bfb39b; cursor: pointer; }
+output { font-size: 11px; color: #aaa; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* The scene stack floats in the workspace margin. */
+:root { background: var(--pb-desk-canvas); color: #d9d8d3; }
+.desk-lab { min-height: 100dvh; padding: 20px 16px; gap: 14px; }
+.preview { width: min(100%, calc((100dvh - 102px) * 9 / 16), calc(100vw - 560px)); }
+.transport { width: min(100%, 380px); gap: 9px; }
+button { font: inherit; }
+.transport button { display: grid; place-items: center; color: #aeadab; border-radius: 5px; }
+.transport button:hover, .transport button[aria-pressed=true] { color: #e8ddc4; }
+.transport button:hover { background: #303132; }
+.transport input { accent-color: #c3b59c; }
+.transport output { font-size: 11px; color: #a6a5a1; }
+.node-stack { position: absolute; top: 24px; right: 24px; width: 248px;
+  max-height: calc(100dvh - 48px); overflow: auto; padding: 14px 10px 10px;
+  background: var(--pb-inset); border: 1px solid var(--pb-inset-line); border-radius: var(--pb-radius-inset);
+  box-shadow: 0 10px 28px #0003; scrollbar-width: thin; scrollbar-color: #535351 transparent; }
+.stack-title { padding: 2px 10px 12px; font-size: 13px; font-weight: 650; letter-spacing: .015em; color: #e4e0d7; }
+.node { border-top: 1px solid #38393a; }
+.node-row { display: flex; align-items: center; min-height: 37px; gap: 2px; }
+.node-header, .node-power, .behavior, .showcase { border: 0; color: #c9c8c3; background: transparent;
+  cursor: pointer; height: auto; padding: 0; }
+.node-header { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; height: 36px;
+  padding: 0 5px; text-align: left; font-size: 13px; font-weight: 550; border-radius: 5px; }
+.node-header svg:first-child { color: #858682; }
+.node-header svg:nth-child(2) { color: #b7b2a6; }
+.node-power { display: grid; place-items: center; width: 27px; height: 28px; border-radius: 5px; color: #a69b84; }
+.node-off .node-header, .node-off .node-power { color: #797a78; }
+.node-off .node-header svg { color: #797a78; }
+.node-header:hover, .node-power:hover, .behavior:hover, .showcase:hover { background: var(--pb-inset-hover); color: var(--pb-warm-text); }
+.behavior-list { margin: 0 3px 9px 25px; padding-left: 11px; border-left: 1px solid #454440; }
+.behavior { position: relative; display: block; width: 100%; height: 30px; border-radius: 5px;
+  text-align: left; padding: 0 10px; font-size: 12px; }
+.behavior.selected, .showcase.selected { background: var(--pb-warm-selection); color: #f0dfbd; }
+.behavior.selected::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px;
+  width: 2px; background: var(--pb-warm-mark); border-radius: 2px; }
+.showcase-row { border-top: 1px solid #3b3b39; padding-top: 9px; }
+.showcase { display: flex; align-items: center; gap: 9px; width: 100%; height: 34px; padding: 0 10px;
+  border-radius: 5px; font-size: 13px; font-weight: 550; }
+.workbench-off .wood, .workbench-off .mat, .workbench-off #desk-light { visibility: hidden; }
+.light-off #desk-light { visibility: hidden; }
+.grid-off .mat svg { visibility: hidden; }
+#grid-graphics { pointer-events: none; opacity: 1; }
+.poster-active #living-type { opacity: 1; }
+.study-heading { color: #a9a69d; font-size: 10px; font-weight: 650; letter-spacing: .08em;
+  text-transform: uppercase; padding: 12px 10px 5px; }
+@media (max-width: 760px) {
+  .desk-lab { justify-content: flex-start; padding: 12px 12px 20px; gap: 10px; }
+  .preview { width: min(100%, calc(58dvh * 9 / 16)); }
+  .node-stack { position: static; width: min(100%, 420px); max-height: 36dvh; }
+}

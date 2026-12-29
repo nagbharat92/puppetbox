@@ -1,0 +1,49 @@
+/* Foundation v2: restrained graphite with explicit interaction and track roles.
+   Definitions only; adoption is isolated to the Design System Lab. */
+:root {
+  --pb-canvas: #202020;
+  --pb-panel: #292929;
+  --pb-control: #343437;
+  --pb-control-hover: #414145;
+  --pb-border: #474747;
+  --pb-text: #dedede;
+  --pb-muted: #b0b0b0;
+  --pb-selection: #dedede;
+  --pb-on-selection: #202020;
+  --pb-action: #397fc6;
+  --pb-focus: #85b8e8;
+  --pb-snap: #edc879;
+  --pb-error: #f2bcad;
+  --pb-track-narration: #84b8a2;
+  --pb-track-transcript: #b0b0b8;
+  --pb-track-pose: #91b6df;
+  --pb-track-state: #b4a2d8;
+  --pb-track-accent: #d7b47e;
+  --pb-fill-narration: #2d443b;
+  --pb-fill-transcript: #35353a;
+  --pb-fill-pose: #30445b;
+  --pb-fill-state: #433952;
+  --pb-fill-accent: #504333;
+  --pb-font: "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
+  --pb-font-small: 11px;
+  --pb-font-control: 12px;
+  --pb-font-heading: 13px;
+  --pb-space-1: 4px;
+  --pb-space-2: 8px;
+  --pb-space-3: 12px;
+  --pb-space-4: 16px;
+  --pb-space-6: 24px;
+  --pb-control-height: 30px;
+  --pb-radius-control: 5px;
+  --pb-radius-panel: 7px;
+  --pb-inspector-width: 360px;
+  /* Inset surfaces and warm interaction colors from Living Desk. */
+  --pb-desk-canvas: #202122;
+  --pb-inset: #292a2b;
+  --pb-inset-hover: #353637;
+  --pb-inset-line: #3c3d3e;
+  --pb-warm-text: #eee7d9;
+  --pb-warm-selection: #403c34;
+  --pb-warm-mark: #c7a36b;
+  --pb-radius-inset: 11px;
+}

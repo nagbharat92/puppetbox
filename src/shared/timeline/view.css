@@ -1,0 +1,7 @@
+@import '../ui/tokens.css';
+.pb-timeline { position:relative; min-width:0; background:var(--pb-panel); border:1px solid var(--pb-border); border-radius:var(--pb-radius-panel); overflow:hidden; }
+.pb-timeline:focus-visible { outline:2px solid var(--pb-focus); outline-offset:2px; }
+.pb-ruler { position:relative; height:28px; border-bottom:1px solid var(--pb-border); }
+.pb-tick { position:absolute; top:7px; padding-left:4px; border-left:1px solid var(--pb-muted); font-size:var(--pb-font-small); color:var(--pb-muted); font-variant-numeric:tabular-nums; }
+.pb-waveform { display:block; width:100%; height:56px; }
+.pb-playhead { position:absolute; top:0; bottom:0; width:1px; background:var(--pb-selection); pointer-events:none; }

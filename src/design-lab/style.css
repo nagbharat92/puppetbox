@@ -1,0 +1,27 @@
+body:has(.design-lab) { margin:0; background:#202020; }
+.design-lab { max-width:1240px; margin:auto; min-height:100vh; padding:20px 28px; box-sizing:border-box; line-height:1.5; }
+.design-lab *, .design-lab *::before,.design-lab *::after { box-sizing:border-box; }
+.design-lab h1 { font-size:18px; font-weight:600; margin:0; letter-spacing:-.2px; }
+.design-lab h2 { font-size:13px; font-weight:600; margin:0; }
+.design-lab h3 { font-size:11px; color:var(--pb-muted); font-weight:500; margin:0 0 8px; }
+.design-lab .lab-caption { color:var(--pb-muted); font-size:11px; margin:3px 0 0; }
+.design-lab .lab-header { display:flex; align-items:center; flex-wrap:wrap; gap:12px; padding:0 0 24px; }
+.design-lab #lab-actions { margin-left:auto; }
+.design-lab .lab-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:12px; }
+.design-lab #timeline-state { display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
+.design-lab #timeline-state .pb-field { min-width:100px; }
+.design-lab #timeline { overflow-x:auto; scrollbar-width:thin; }
+.design-lab .pb-multitrack { min-width:760px; }
+.design-lab #transport { padding:12px 0; }
+.design-lab .lab-grid { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:40px; padding-top:20px; }
+.design-lab .controls-panel,.design-lab .inspector-panel { min-width:0; }
+.design-lab .inspector-panel { background:#272729; padding:16px; border-radius:6px; }
+.design-lab .lab-group { margin-top:20px; }
+.design-lab .lab-row { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+.design-lab .lab-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 20px; }
+.design-lab .lab-feedback { min-height:18px; margin-top:10px; }
+.design-lab .handoff-panel { margin-top:28px; padding-top:16px; border-top:1px solid #ffffff0b; }
+.design-lab .handoff-list { display:flex; flex-wrap:wrap; gap:6px 20px; padding:0; margin:10px 0; list-style:none; font-size:11px; color:var(--pb-muted); }
+.design-lab .handoff-list li:before { content:'✓'; color:var(--pb-track-narration); margin-right:6px; }
+@media(max-width:760px) { .design-lab { padding:16px 12px; } .design-lab .lab-grid { grid-template-columns:1fr; gap:24px; } .design-lab .lab-header { gap:8px; } }
+@media(max-width:420px) { .design-lab .lab-fields { grid-template-columns:1fr; } .design-lab .lab-header>.lab-caption { display:none; } }

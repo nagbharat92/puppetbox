@@ -1,0 +1,4 @@
+import './demo-navigation.css';
+export const demoGroups=[['Production Labs',[['/director.html','Director Lab'],['/audio.html','Audio Lab'],['/character.html','Character Lab']]],['Experimental Labs',[['/talking.html','Talking Head Lab'],['/facial.html','Facial Performance Lab'],['/head.html','Head Lab'],['/speech.html','Speech Lab']]]];
+export function mountDemoNavigation(){let select=document.getElementById('demo-selection');if(!select){const nav=document.querySelector('.lab-navigation');if(!nav)return;select=document.createElement('select');select.id='demo-selection';select.setAttribute('aria-label','Demo selection');nav.replaceWith(select);}select.replaceChildren();for(const [label,items]of demoGroups){const group=document.createElement('optgroup');group.label=label;for(const [url,name]of items)group.append(new Option(name,url));select.append(group);}select.value=location.pathname;select.onchange=()=>location.href=select.value;}
+mountDemoNavigation();

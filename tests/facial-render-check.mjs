@@ -1,0 +1,10 @@
+import {chromium} from 'playwright-core';import assert from 'node:assert/strict';import fs from 'node:fs/promises';
+const browser=await chromium.launch({headless:true,executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});const page=await browser.newPage({viewport:{width:1440,height:900}});
+try{await page.goto('http://127.0.0.1:5178/facial.html');await page.waitForFunction(()=>window.__puppetBoxFacialLab?.ready);const frame=()=>page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));if(process.env.PUPPET_VISUAL==='1')await fs.mkdir('tests/.visual-check',{recursive:true});
+ for(const t of ['sliding','pivoting','rectangular','mouth']){await page.locator(`[data-technique=${t}]`).click();await page.locator('#motion').uncheck();await page.locator('#registration-mode').check();await page.locator('#manual-opening').evaluate(e=>{e.value='.8';e.dispatchEvent(new Event('input',{bubbles:true}));});await frame();
+  // At zero feather, stationary and moving photographic layers partition source alpha exactly.
+  const partition=await page.evaluate(()=>{const r=window.__puppetBoxFacialLab.renderer,w=r.fixed.width,h=r.fixed.height;const src=document.createElement('canvas');src.width=w;src.height=h;src.getContext('2d').drawImage(r.images.get('speech-front-REST'),0,0);const s=src.getContext('2d').getImageData(0,0,w,h).data,f=r.fixed.getContext('2d').getImageData(0,0,w,h).data,j=r.jaw.getContext('2d').getImageData(0,0,w,h).data;let overlap=0,missing=0;for(let i=3;i<s.length;i+=4){if(f[i]&&j[i])overlap++;if(Math.abs(f[i]+j[i]-s[i])>1)missing++;}return {overlap,missing};});assert.equal(partition.missing,0);assert.ok(partition.overlap<2000);console.log('PASS',t,'source-alpha partition',partition);
+  if(process.env.PUPPET_VISUAL==='1')await page.screenshot({path:`tests/.visual-check/${t}.png`});
+ }
+ await page.locator('[data-technique=benchmark]').click();await frame();assert.equal(await page.evaluate(()=>window.__puppetBoxFacialLab.rendered.orientation),'front');console.log('PASS frontal benchmark rendered');
+}finally{await browser.close();}

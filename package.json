@@ -1,0 +1,47 @@
+{
+  "name": "puppet-box",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5178 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4178",
+    "analyze": "python3 scripts/analyze.py",
+    "test": "node --test tests/*.test.js",
+    "test:browser": "node tests/browser.mjs",
+    "test:head:browser": "node tests/head-browser.mjs",
+    "extract:heads": "python3 scripts/extract-heads.py",
+    "extract:talking": "python3 scripts/extract-speech-heads.py",
+    "test:talking:browser": "node tests/talking-browser.mjs",
+    "test:free:browser": "node tests/free-browser.mjs",
+    "test:nine:browser": "node tests/nine-browser.mjs",
+    "test:facial:browser": "PUPPET_HEADLESS=1 node tests/facial-browser.mjs",
+    "test:regression:headless": "node tests/headless-regressions.mjs",
+    "test:facial:render": "node tests/facial-render-check.mjs",
+    "extract:character": "python3 scripts/extract-character.py",
+    "test:character:browser": "node tests/character-v02-browser.mjs",
+    "test:narration:browser": "node tests/narration-browser.mjs",
+    "catalogue": "node scripts/production-catalogue.js",
+    "predev": "npm run catalogue",
+    "prebuild": "npm run catalogue",
+    "test:director:browser": "node tests/director-browser.mjs",
+    "test:director:v02:browser": "node tests/director-v02-browser.mjs",
+    "test:director:audio": "node tests/director-audio-browser.mjs",
+    "test:audio:browser": "node tests/audio-browser.mjs",
+    "test:design-system:browser": "node tests/design-system-browser.mjs",
+    "test:storyboard:browser": "node tests/storyboard-browser.mjs",
+    "extract:storyboard": "python3 scripts/extract-storyboard.py",
+    "test:foundation:browser": "node tests/foundation-browser.mjs",
+    "build:pages": "vite build --config vite.public.config.js",
+    "preview:pages": "vite preview --config vite.public.config.js --host 127.0.0.1 --port 5199 --strictPort",
+    "test:pages": "node --test public-site/tests/*.test.js"
+  },
+  "devDependencies": {
+    "playwright-core": "1.58.2",
+    "vite": "7.3.8"
+  },
+  "dependencies": {
+    "lucide": "^1.94.0"
+  }
+}

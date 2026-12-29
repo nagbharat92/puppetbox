@@ -1,0 +1,21 @@
+@font-face {
+  font-family: Anybody;
+  src: url('/living-assets/fonts/anybody/Anybody.ttf') format('truetype');
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
+  font-display: swap;
+}
+@font-face {
+  font-family: Caveat;
+  src: url('/living-assets/fonts/caveat/Caveat.ttf') format('truetype');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('/living-assets/fonts/ibm-plex-mono/IBMPlexMono-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+#living-type { pointer-events: none; opacity: .94; }
+.type-off #living-type { visibility: hidden; }

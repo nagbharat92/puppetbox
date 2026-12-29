@@ -1,0 +1,7 @@
+@import '../src/shared/ui/tokens.css';
+* { box-sizing:border-box; }
+body { margin:0; background:var(--pb-canvas); color:var(--pb-text); font-family:var(--pb-font); }
+.public-nav { display:flex; align-items:center; justify-content:space-between; padding:12px 24px; border-bottom:1px solid var(--pb-border); font-size:12px; color:var(--pb-muted); }
+.public-nav a { color:var(--pb-warm-text); text-decoration:none; font-weight:600; }
+body:has(.film-workspace) .public-nav { position:relative; z-index:21; background:var(--pb-canvas); }
+body:has(.film-workspace) .film-workspace { top:42px; }

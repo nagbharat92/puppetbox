@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202020">
+  <title>Puppet Box · Design System Lab</title>
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <main class="design-lab pb-ui">
+    <header class="lab-header"><h1>Design System Lab</h1><span class="lab-caption">Puppet Box · Component review</span><div id="lab-actions"></div></header>
+    <section class="timeline-panel" aria-labelledby="timeline-title">
+      <div class="lab-heading"><div><h2 id="timeline-title">Director timeline</h2><p class="lab-caption">8 second fixture · Simulation, no audio</p></div><div id="timeline-state"></div></div>
+      <div id="timeline"></div>
+      <div id="transport"></div>
+    </section>
+    <div class="lab-grid">
+      <section class="controls-panel" aria-labelledby="controls-title"><h2 id="controls-title">Controls</h2><div id="controls"></div></section>
+      <section class="inspector-panel" aria-labelledby="inspector-title"><h2 id="inspector-title">Properties</h2><p id="selection-label" class="lab-caption">Select an event to inspect</p><div id="inspector"></div></section>
+    </div>
+    <section class="handoff-panel" aria-labelledby="handoff-title"><h2 id="handoff-title">Forge handoff</h2><p class="lab-caption">Shared implementations complete. Production adoption and functional backlog remain deferred.</p><div id="handoff"></div></section>
+  </main>
+  <script type="module" src="/src/design-lab/lab.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#1a1a1a"><title>Puppet Box · Speech Lab V01</title><link rel="icon" href="data:,"></head>
+<body>
+<main class="workspace">
+  <section class="preview" aria-label="Character preview">
+    <div class="preview-label"><strong>Bharat</strong><span>Speech · V01</span></div>
+    <div class="portrait-fit"><div id="portrait" class="portrait" role="img" aria-label="Bharat, relaxed rest"><img id="face" alt="" src="/assets/characters/bharat/speech/face_speech_sheet_v01.jpg" draggable="false"></div></div>
+    <div class="preview-footer"><span id="pose-name">Relaxed rest</span><span id="preview-mode">Timeline driven</span></div>
+  </section>
+  <aside class="inspector" aria-labelledby="lab-title">
+    <details class="speech-navigation" open><summary>Lab Navigation</summary><nav class="lab-navigation"><a href="/speech.html" aria-current="page">Speech Lab</a><a href="/head.html">Head Lab</a><a href="/talking.html">Talking Head Lab</a><a href="/facial.html">Facial Performance</a></nav></details><div class="inspector-heading"><h1 id="lab-title">Speech Lab</h1><span class="version">V01</span></div>
+    <section class="inspector-section"><div class="section-heading"><h2>Sprite sheet</h2><span id="grid-summary">4 × 2</span></div>
+      <div id="sheet" class="sheet"><img src="/assets/characters/bharat/speech/face_speech_sheet_v01.jpg" alt="Eight photographic speech poses, in four columns and two rows" draggable="false"><div id="sheet-grid" class="sheet-grid"></div></div>
+      <div class="grid-controls"><label>Rows<input id="rows" type="number" min="1" max="8" value="2"></label><label>Columns<input id="columns" type="number" min="1" max="8" value="4"></label></div>
+      <p class="hint">Click a cell to inspect while paused.</p>
+    </section>
+    <section class="inspector-section"><h2>Audio</h2><label class="stack">Sample<select id="sample" disabled><option>Loading recordings…</option></select></label>
+      <p id="transcript" class="transcript"></p><div class="source-row"><span id="speaker"></span><a id="source" target="_blank" rel="noreferrer">Source ↗</a></div>
+    </section>
+    <section class="inspector-section"><h2>Playback</h2><label class="control-row">Speed<select id="speed"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+      <label class="control-row">Loop<input id="loop" type="checkbox" role="switch"></label>
+      <label class="control-row" for="offset">Animation offset<span class="offset-input"><input id="offset" type="number" value="0" min="-1000" max="1000" step="10"><span>ms</span></span></label><p class="hint">Positive values delay the mouth.</p>
+    </section>
+    <div class="cue-readout"><span>Current mouth cue</span><div><strong id="cue-label">X</strong><span id="cue-shape">Relaxed rest</span></div></div>
+    <p id="status" class="status" role="status">Preparing local assets…</p><button id="retry" hidden>Reload assets</button>
+  </aside>
+  <section class="timeline-panel" aria-label="Speech timeline">
+    <div class="transport"><button id="play" class="primary" disabled aria-label="Play"><svg id="play-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5 13 8l-9 5.5Z" fill="currentColor"/></svg><span id="play-text">Play</span></button><span class="time"><output id="current-time">00:00.000</output><span>/</span><output id="duration">00:00.000</output></span><span class="transport-hint">Space to play / pause</span></div>
+    <div class="tracks"><div class="track-labels" aria-hidden="true"><span>Seconds</span><span>Waveform</span><span>Mouth cues</span></div>
+      <div id="timeline" class="timeline" role="slider" aria-label="Timeline position" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" tabindex="0"><div id="ruler" class="ruler"></div><div class="wave-track"><canvas id="waveform" aria-label="Recorded speech waveform"></canvas></div><div id="cues" class="cue-track"></div><div id="playhead" class="playhead"><span></span></div></div>
+    </div>
+  </section>
+</main>
+<audio id="audio" preload="auto"></audio>
+<script type="module" src="/src/main.js"></script>
+</body></html>
